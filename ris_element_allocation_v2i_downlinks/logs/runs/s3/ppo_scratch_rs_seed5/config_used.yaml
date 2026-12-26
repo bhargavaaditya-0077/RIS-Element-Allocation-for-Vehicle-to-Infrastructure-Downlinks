@@ -1,0 +1,143 @@
+experiment: s3
+seed: 5
+system:
+  M_rows: 64
+  M_cols: 64
+  N: 30
+  beta: 0.9
+  tx_power_dbm: 44.0
+  phase_bits: 3
+nr5g:
+  carrier_freq_ghz: 3.5
+  bandwidth_mhz: 20.0
+  noise_figure_db: 9.0
+  frame_ms: 10.0
+geometry:
+  max_distance_m: 100.0
+  min_distance_m: 10.0
+  az_max_deg: 80.0
+  ris_height_m: 6.0
+  user_height_m: 1.5
+  path_loss_exp: 2.0
+  k_factor_db: 10.0
+mobility:
+  speed_kmh_min: 2.0
+  speed_kmh_max: 120.0
+  redrop_every: 20
+env:
+  chunk_size: 32
+  include_cancellation: true
+  coverage_guard: true
+  min_chunks_per_user: 1
+  edge_features: true
+channel:
+  pathloss_model: 3gpp_umi
+  near_field: true
+  element_spacing_lambda: 0.5
+  los_probability: true
+  tx_hop_los: true
+  shadowing: true
+  sf_std_los_db: 4.0
+  sf_std_nlos_db: 7.82
+  sf_corr_los_m: 10.0
+  sf_corr_nlos_m: 13.0
+  k_mean_db: 9.0
+  k_std_db: 5.0
+alignment:
+  mode: tracked
+  csi_delay_ms: 0.5
+  pos_error_m: 0.1
+reward:
+  w_sum_rate: 1.0
+  w_jfi: 0.0
+  jfi_floor: 0.55
+  w_jfi_penalty: 100.0
+  w_coverage: 3.0
+  r_min: 0.5
+  w_power: 3.0
+  power_floor_db: 30.0
+  w_cov_target: 0.0
+  cov_target: 0.9
+  scale: 0.1
+time_fairness:
+  rho: 0.7
+  w_queue: 1.0
+  queue_max: 10.0
+  queue_credit: threshold
+  queue_soft_db: 1.0
+  rotate_min: 0.2
+tracking:
+  slots_per_frame: 20
+  accel_std: 3.0
+  nis_gate: 16.0
+reconfiguration:
+  w_reconf: 0.5
+physical:
+  channel_model: tang
+  access: ofdma
+  tower_dist_m: 80.0
+  tower_az_deg: -40.0
+  tower_height_m: 10.0
+  tower_gain_dbi: 8.0
+  ue_gain_dbi: 0.0
+  elem_q: 3.0
+agent:
+  d_model: 128
+  n_heads: 4
+  n_layers: 3
+  ff_mult: 2
+  learning_rate: 0.0002
+  lr_min: 3.0e-05
+  gamma: 0.99
+  n_step: 8
+  tau: 0.005
+  grad_clip_norm: 10.0
+  batch_size: 512
+  buffer_size: 200000
+  train_start: 8192
+  updates_per_step: 4
+  epsilon_start: 0.1
+  epsilon_end: 0.05
+  epsilon_decay_frac: 0.5
+training:
+  num_episodes: 5000
+  num_envs: 32
+  eval_every_rounds: 10
+  save_every_rounds: 25
+  device: cuda
+  init_ckpt: null
+  demo_policy: greedy_oracle
+  demo_frac_start: 0.3
+  demo_decay_frac: 0.5
+evaluation:
+  val_drops: 64
+  val_seed: 777
+  test_drops: 256
+  test_seed: 2027
+  num_drops: 64
+  seed: 777
+targets:
+  sum_rate: 200.0
+  jfi: 0.5
+  served: 29.0
+  reliable: 28.5
+scenario:
+  name: s3
+  description: 'Scenario 3: one 44 dBm gNB, element-level (Tang) RIS path loss, OFDMA'
+imitation:
+  teacher: greedy_oracle
+  dagger_frac: 0.5
+  updates_per_step: 1
+  batch_size: 512
+  learning_rate: 0.0002
+ppo:
+  episodes: 15000
+  learning_rate: 0.0001
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip: 0.2
+  epochs: 4
+  minibatch: 1024
+  entropy: 0.01
+  value_coef: 0.5
+  grad_clip_norm: 10.0

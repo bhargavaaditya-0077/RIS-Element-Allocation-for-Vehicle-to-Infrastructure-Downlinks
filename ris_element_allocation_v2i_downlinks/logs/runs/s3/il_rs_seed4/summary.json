@@ -1,0 +1,31 @@
+{
+ "method": "imitation",
+ "scenario": "s3",
+ "seed": 4,
+ "teacher": "greedy_oracle",
+ "wall_time_min": 17.97,
+ "best_eval": {
+  "sum_rate": 188.16651763916016,
+  "sum_rate_std": 21.537206840515136,
+  "jfi": 0.687632554769516,
+  "served_users": 30.0,
+  "covered_users": 27.5515625,
+  "p5_user_rate": 0.1309305090457201,
+  "cancel_elems": 0.0,
+  "min_user_rate": 0.11263420470058919,
+  "utility": 242.15905838012696,
+  "frames": 20,
+  "reliable_users": 27.921875,
+  "never_covered": 0.84375,
+  "min_time_cov": 0.19140625,
+  "mean_time_cov": 0.9183855056762695,
+  "time_jfi": 0.6986771821975708,
+  "reconf_chunks": 120.78947448730469,
+  "reconf_frac": 0.9436677694320679,
+  "elem_flips": 3579.739501953125,
+  "flip_frac": 0.8739598393440247,
+  "map_kbps": 60.394737243652344,
+  "return_G": 184.78405838012696,
+  "round": 80
+ }
+}

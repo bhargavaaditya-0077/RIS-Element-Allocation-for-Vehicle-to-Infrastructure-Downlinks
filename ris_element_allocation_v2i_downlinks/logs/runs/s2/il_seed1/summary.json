@@ -1,0 +1,30 @@
+{
+ "method": "imitation",
+ "scenario": "s2",
+ "seed": 1,
+ "teacher": "sticky_cov_greedy",
+ "wall_time_min": 13.87,
+ "best_eval": {
+  "sum_rate": 20.365771865844728,
+  "sum_rate_std": 3.094609332084656,
+  "jfi": 0.7442579686641693,
+  "served_users": 30.0,
+  "covered_users": 23.13203125,
+  "p5_user_rate": 0.0007835520140361041,
+  "cancel_elems": 0.0,
+  "min_user_rate": 0.006575640436494723,
+  "utility": 70.02748126983643,
+  "frames": 20,
+  "reliable_users": 24.609375,
+  "never_covered": 3.828125,
+  "min_time_cov": 0.01484375074505806,
+  "mean_time_cov": 0.77106773853302,
+  "time_jfi": 0.7966141700744629,
+  "reconf_chunks": 19.91940689086914,
+  "reconf_frac": 0.15562036633491516,
+  "elem_flips": 3539.571533203125,
+  "flip_frac": 0.8641532063484192,
+  "map_kbps": 9.95970344543457,
+  "round": 10
+ }
+}

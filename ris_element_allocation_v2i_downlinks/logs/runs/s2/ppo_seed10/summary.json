@@ -1,0 +1,30 @@
+{
+ "method": "ppo",
+ "scenario": "s2",
+ "seed": 10,
+ "episodes": 15008,
+ "wall_time_min": 19.68,
+ "best_eval": {
+  "sum_rate": 25.144661712646485,
+  "sum_rate_std": 5.7655668497085575,
+  "jfi": 0.6800695151090622,
+  "served_users": 30.0,
+  "covered_users": 22.2703125,
+  "p5_user_rate": 0.0007507873990107328,
+  "cancel_elems": 17.175,
+  "min_user_rate": 0.0019232171820476652,
+  "utility": 79.6328935623169,
+  "frames": 20,
+  "reliable_users": 23.140625,
+  "never_covered": 3.03125,
+  "min_time_cov": 0.01171875,
+  "mean_time_cov": 0.7423438429832458,
+  "time_jfi": 0.7255604863166809,
+  "reconf_chunks": 17.813322067260742,
+  "reconf_frac": 0.13916657865047455,
+  "elem_flips": 3534.988525390625,
+  "flip_frac": 0.8630343079566956,
+  "map_kbps": 8.906661033630371,
+  "round": 60
+ }
+}
